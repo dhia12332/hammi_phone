@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HammiPhone Ultra | Luxury Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --accent: #0041ff;
+            --bg: #050a18;
+            --card: rgba(15, 23, 42, 0.75);
+            --border: rgba(0, 210, 255, 0.3);
+            --text: #ffffff;
+            --glow: rgba(0, 210, 255, 0.6);
+            --error: #ff0044;
+            --insta: #e1306c;
+        }
+
+        .light-mode {
+            --bg: #f0f4f8;
+            --card: rgba(255, 255, 255, 0.9);
+            --border: #ccd6e0;
+            --text: #1a202c;
+            --glow: rgba(0, 210, 255, 0.3);
+        }
+
+        .theme-purple { --primary: #bf00ff; --accent: #7a00ff; --glow: rgba(191, 0, 255, 0.6); }
+        .theme-red { --primary: #ff0044; --accent: #aa0000; --glow: rgba(255, 0, 68, 0.6); }
+        .theme-blue { --primary: #00d2ff; --accent: #0041ff; --glow: rgba(0, 210, 255, 0.6); }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; transition: all 0.3s ease; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+        /* الإضاءة المتحركة الرائعة */
+        .animated-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: var(--bg); overflow: hidden; }
+        .blob { position: absolute; width: 500px; height: 500px; background: var(--primary); filter: blur(120px); border-radius: 50%; opacity: 0.2; animation: move 20s infinite alternate ease-in-out; }
+        .blob:nth-child(2) { background: var(--accent); width: 400px; height: 400px; right: 0; bottom: 0; animation-duration: 15s; animation-delay: -5s; }
+        @keyframes move { 0% { transform: translate(-10%, -10%) scale(1); } 100% { transform: translate(20%, 20%) scale(1.2); } }
+
+        /* اهتزاز الخطأ */
+        .error-shake { animation: shake 0.4s ease-in-out; border-color: var(--error) !important; box-shadow: 0 0 40px var(--error) !important; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-15px); } 50% { transform: translateX(15px); } 75% { transform: translateX(-10px); } }
+
+        #login-page { height: 100vh; display: flex; justify-content: center; align-items: center; position: fixed; width: 100%; z-index: 5000; backdrop-filter: blur(25px); }
+        .login-card { background: var(--card); padding: 40px; border-radius: 40px; border: 1px solid var(--border); width: 380px; text-align: center; box-shadow: 0 0 30px var(--glow); }
+        
+        .pass-container { position: relative; width: 100%; margin-bottom: 20px; }
+        .pass-container input { width: 100%; padding: 15px; border-radius: 15px; background: rgba(0,0,0,0.1); border: 1px solid var(--border); color: var(--text); outline: none; }
+        .eye-btn { position: absolute; left: 15px; top: 12px; cursor: pointer; font-size: 1.5rem; }
+
+        nav { position: fixed; top: 20px; left: 5%; right: 5%; height: 70px; z-index: 2000; background: var(--card); backdrop-filter: blur(15px); border-radius: 25px; border: 1px solid var(--border); display: none; justify-content: space-between; align-items: center; padding: 0 30px; }
+        .nav-item { cursor: pointer; padding: 10px 15px; border-radius: 12px; font-weight: 700; }
+        .nav-item.active { background: var(--primary); color: #fff; box-shadow: 0 0 15px var(--glow); }
+
+        .sidebar { position: fixed; left: -300px; top: 0; width: 280px; height: 100%; background: var(--card); backdrop-filter: blur(30px); border-right: 2px solid var(--primary); z-index: 4000; padding: 60px 20px; transition: 0.5s; }
+        .sidebar.active { left: 0; }
+
+        .page-section { display: none; padding: 120px 5% 50px; }
+        .page-section.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* خانات الصفحة الرئيسية */
+        .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 30px; }
+        .home-box { background: var(--card); border: 1px solid var(--border); padding: 25px; border-radius: 30px; text-align: center; cursor: pointer; }
+        .home-box:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 10px 30px var(--glow); }
+        .home-box i { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+        .home-box.insta-box i { color: var(--insta); }
+
+        /* الأيفونات */
+        .iphone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+        .ip-card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 25px; text-align: center; }
+        .ip-card h4 { color: var(--primary); }
+        .ip-card input { width: 100%; margin-top: 10px; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0,0,0,0.1); color: var(--text); text-align: center; outline: none; }
+
+        /* الصيانة المتقدمة */
+        .repair-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .repair-card { background: var(--card); border: 1px solid var(--border); border-radius: 25px; padding: 25px; border-top: 5px solid var(--primary); }
+        .repair-card h3 { color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .repair-list { list-style: none; }
+        .repair-list li { margin-bottom: 12px; padding-right: 25px; position: relative; font-size: 0.95rem; line-height: 1.6; }
+        .repair-list li::before { content: "✔"; position: absolute; right: 0; color: var(--primary); font-weight: bold; }
+        
+        .level-item { background: rgba(255,255,255,0.05); padding: 10px 15px; border-radius: 12px; margin-bottom: 8px; border-right: 3px solid var(--accent); }
+        .level-item b { color: var(--primary); }
+
+        .btn-action { width: 100%; padding: 15px; border-radius: 15px; background: linear-gradient(45deg, var(--accent), var(--primary)); color: #fff; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body class="theme-blue">
+
+    <div class="animated-bg">
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div id="login-page">
+        <div class="login-card" id="loginCard">
+            <h1 style="margin-bottom: 25px;">📱 HAMMI Phone 🚀</h1>
+            <input type="text" id="user" placeholder="اسم المستخدم" style="width:100%; padding:15px; border-radius:15px; background:rgba(0,0,0,0.1); border:1px solid var(--border); color:var(--text); margin-bottom:15px; outline:none;">
+            <div class="pass-container">
+                <input type="password" id="pass" placeholder="كلمة المرور">
+                <span class="eye-btn" onclick="togglePass()" id="monkeyIcon">🙈</span>
+            </div>
+            <button class="btn-action" onclick="login()">دخول 🚀</button>
+        </div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <h3>🎨 الإعدادات</h3>
+        <button onclick="setTheme('theme-blue')" style="width:100%; margin:5px 0; padding:12px; background:#00d2ff; border:none; border-radius:12px; cursor:pointer;">أزرق</button>
+        <button onclick="setTheme('theme-purple')" style="width:100%; margin:5px 0; padding:12px; background:#bf00ff; color:#fff; border:none; border-radius:12px; cursor:pointer;">بنفسجي</button>
+        <button onclick="setTheme('theme-red')" style="width:100%; margin:5px 0; padding:12px; background:#ff0044; color:#fff; border:none; border-radius:12px; cursor:pointer;">أحمر</button>
+        <hr style="margin:20px 0; opacity:0.1;">
+        <button onclick="toggleMode()" id="modeBtn" style="width:100%; padding:12px; border-radius:12px; background:var(--text); color:var(--bg); border:none; cursor:pointer;">☀️ وضع النهار</button>
+        <hr style="margin:20px 0; opacity:0.1;">
+        <a href="https://www.instagram.com/hammi_phone/" target="_blank" style="text-decoration:none; color:var(--insta); font-weight:bold; display:block; text-align:center;"><i class="fab fa-instagram"></i> Instagram</a>
+        <button onclick="toggleSidebar()" class="btn-action" style="background:var(--error); margin-top:20px;">إغلاق</button>
+    </div>
+
+    <nav id="navbar">
+        <div style="display:flex; align-items:center; gap:15px;"><i class="fas fa-bars" onclick="toggleSidebar()" style="cursor:pointer; font-size:1.5rem;"></i><div style="font-weight:900;">HAMMI PHONE</div></div>
+        <div style="display:flex; gap:10px;">
+            <div class="nav-item active" onclick="showPage('home-page', this)">🏠</div>
+            <div class="nav-item" onclick="showPage('iphone-page', this)">🍎</div>
+            <div class="nav-item" onclick="showPage('flexy-page', this)">⚡</div>
+            <div class="nav-item" onclick="showPage('repair-page', this)">🛠️</div>
+        </div>
+    </nav>
+
+    <main id="main-content" style="display:none;">
+        
+        <section id="home-page" class="page-section active">
+            <h1 style="text-align:center; font-size:2.5rem;">الرئيسية 🚀</h1>
+            <div class="home-grid">
+                <div class="home-box" onclick="showPage('iphone-page')"><i class="fab fa-apple"></i><h3>الأجهزة</h3></div>
+                <div class="home-box" onclick="showPage('flexy-page')"><i class="fas fa-bolt"></i><h3>فليكسي</h3></div>
+                <div class="home-box" onclick="showPage('repair-page')"><i class="fas fa-tools"></i><h3>الصيانة</h3></div>
+                <div class="home-box insta-box" onclick="window.open('https://www.instagram.com/hammi_phone/', '_blank')">
+                    <i class="fab fa-instagram"></i><h3>انستغرام</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="iphone-page" class="page-section">
+            <h2 style="margin-bottom:20px;">📦 مخزون الأيفون</h2>
+            <div id="iphone-grid" class="iphone-grid"></div>
+        </section>
+
+        <section id="flexy-page" class="page-section">
+            <h2 style="text-align:center; margin-bottom:25px;">⚡ شحن الرصيد</h2>
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-bottom:20px;">
+                <div style="background:#2ecc71; padding:20px; border-radius:15px; text-align:center; font-weight:bold;">MOBILIS</div>
+                <div style="background:#e74c3c; padding:20px; border-radius:15px; text-align:center; font-weight:bold;">DJEZZY</div>
+                <div style="background:#e67e22; padding:20px; border-radius:15px; text-align:center; font-weight:bold;">OOREDOO</div>
+            </div>
+            <input type="tel" placeholder="رقم الهاتف" style="width:100%; padding:15px; border-radius:15px; background:var(--card); border:1px solid var(--border); color:var(--text); text-align:center; font-size:1.3rem;">
+            <button class="btn-action">تأكيد الشحن</button>
+        </section>
+
+        <section id="repair-page" class="page-section">
+            <h1 style="text-align:center; margin-bottom:30px;">🛠️ خدمات الصيانة الاحترافية</h1>
+            
+            <div class="repair-container">
+                <div class="repair-card">
+                    <h3><i class="fas fa-microchip"></i> صيانة الأجهزة (Hardware Repair)</h3>
+                    <ul class="repair-list">
+                        <li><b>تغيير الشاشات والزجاج:</b> استبدال الشاشة بالكامل أو تغيير الزجاج الخارجي فقط مع الحفاظ على الشاشة الأصلية.</li>
+                        <li><b>استبدال البطارية:</b> تبديل البطاريات المنتفخة أو التي تنفد بسرعة.</li>
+                        <li><b>إصلاح منافذ الشحن:</b> تغيير سوكيت الشحن أو إصلاح دائرة الشحن الداخلية.</li>
+                        <li><b>إصلاح المكونات الدقيقة:</b> تغيير المايك، سماعات الصوت، وأزرار الباور والصوت.</li>
+                        <li><b>إصلاح اللوحة الأم (Motherboard):</b> صيانة الرقائق الإلكترونية (ICs)، الشبلنة (Reballing)، وإصلاح المسارات التالفة.</li>
+                        <li><b>التنظيف بعد السقوط في الماء:</b> تنظيف البوردة ومكوناتها لإزالة الصدأ.</li>
+                    </ul>
+                </div>
+
+                <div class="repair-card">
+                    <h3><i class="fas fa-code"></i> صيانة البرمجيات (Software Repair)</h3>
+                    <ul class="repair-list">
+                        <li><b>عمل فلاش (Flash):</b> تثبيت نظام تشغيل جديد (روم) لحل مشاكل التوقف أو التعليق.</li>
+                        <li><b>فك التشفير (Unlocking):</b> فك رمز القفل أو قفل الشبكة.</li>
+                        <li><b>إعادة ضبط المصنع وحذف الملفات المؤقتة:</b> تحسين الأداء وحل مشاكل البطء.</li>
+                    </ul>
+                </div>
+
+                <div class="repair-card">
+                    <h3><i class="fas fa-medal"></i> مستويات فنيي صيانة الهواتف</h3>
+                    <div class="level-item"><b>المستوى الأول:</b> استبدال أساسي (شاشات، بطاريات).</div>
+                    <div class="level-item"><b>المستوى الثاني:</b> صيانة متوسطة (فك أجزاء داخلية، استبدال مكونات).</div>
+                    <div class="level-item"><b>المستوى الثالث:</b> إصلاح اللوحات الأم المتقدمة (IC، شبلنة).</div>
+                    <div class="level-item"><b>المستوى الرابع:</b> التشخيص المتخصص واستعادة البيانات.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const allIphones = [
+            { name: "iPhone 17 Pro Max", spec: "A19 Ultra" }, { name: "iPhone 17 Pro", spec: "A19 Pro" },
+            { name: "iPhone 16 Pro Max", spec: "A18 Pro" }, { name: "iPhone 16 Pro", spec: "A18 Pro" },
+            { name: "iPhone 16 Plus", spec: "A18" }, { name: "iPhone 16", spec: "A18" },
+            { name: "iPhone 15 Pro Max", spec: "A17 Pro" }, { name: "iPhone 15 Pro", spec: "A17 Pro" },
+            { name: "iPhone 15 Plus", spec: "A16" }, { name: "iPhone 15", spec: "A16" },
+            { name: "iPhone 14 Pro Max", spec: "A16" }, { name: "iPhone 14 Pro", spec: "A16" },
+            { name: "iPhone 14 Plus", spec: "A15" }, { name: "iPhone 14", spec: "A15" },
+            { name: "iPhone 13 Pro Max", spec: "A15" }, { name: "iPhone 13 Pro", spec: "A15" },
+            { name: "iPhone 13", spec: "A15" }, { name: "iPhone 12 Pro Max", spec: "A14" },
+            { name: "iPhone 12", spec: "A14" }, { name: "iPhone 11 Pro Max", spec: "A13" },
+            { name: "iPhone 11", spec: "A13" }, { name: "iPhone XS Max", spec: "A12" },
+            { name: "iPhone XR", spec: "A12" }, { name: "iPhone X", spec: "A11" },
+            { name: "iPhone 8 Plus", spec: "A11" }, { name: "iPhone 7 Plus", spec: "A10" }
+        ];
+
+        function togglePass() {
+            const passField = document.getElementById('pass');
+            const icon = document.getElementById('monkeyIcon');
+            if (passField.type === "password") {
+                passField.type = "text"; icon.innerText = "🙉";
+            } else {
+                passField.type = "password"; icon.innerText = "🙈";
+            }
+        }
+
+        function login() {
+            const user = document.getElementById('user').value;
+            const pass = document.getElementById('pass').value;
+            const card = document.getElementById('loginCard');
+
+            if(user.toLowerCase() === "admin" && pass === "admin") {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('navbar').style.display = 'flex';
+                document.getElementById('main-content').style.display = 'block';
+                renderIphones();
+            } else {
+                card.classList.add('error-shake');
+                setTimeout(() => card.classList.remove('error-shake'), 400);
+            }
+        }
+
+        function renderIphones() {
+            document.getElementById('iphone-grid').innerHTML = allIphones.map(ip => `
+                <div class="ip-card">
+                    <h4>${ip.name}</h4>
+                    <p style="font-size:0.7rem; opacity:0.6;">${ip.spec}</p>
+                    <input type="text" placeholder="السعر DZD">
+                </div>
+            `).join('');
+        }
+
+        function showPage(id, el) { 
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(el) {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                el.classList.add('active');
+            }
+        }
+
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('active'); }
+        function setTheme(t) { document.body.className = t; toggleSidebar(); }
+        function toggleMode() {
+            document.body.classList.toggle('light-mode');
+            document.getElementById('modeBtn').innerText = document.body.classList.contains('light-mode') ? "🌙 وضع الليل" : "☀️ وضع النهار";
+        }
+    </script>
+</body>
+</html>
